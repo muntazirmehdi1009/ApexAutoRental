@@ -17,3 +17,9 @@
 #include <string>
 #include <iomanip>
 using namespace std;
+
+// ---------- constants ----------
+const int MAX_CARS = 100;
+const int MAX_CUST = 100;
+const int MAX_BOOK = 500;
+const int TYPES = 4;
