@@ -93,3 +93,20 @@ double readDouble(string msg, double low)
         }
     }
 }
+
+
+// ---------- global data (defined in files_and_input.cpp) ----------
+extern string typeNames[TYPES];
+extern double extraCost[TYPES][2];
+
+extern double fleet[MAX_CARS][FCOLS];
+extern string carModel[MAX_CARS];
+extern int carCount;
+
+extern string custUser[MAX_CUST];
+extern string custPass[MAX_CUST];
+extern string custName[MAX_CUST];
+extern string custPhone[MAX_CUST];
+extern int custRentals[MAX_CUST];
+extern double custSpent[MAX_CUST];
+extern int custCount;
