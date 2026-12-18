@@ -66,3 +66,18 @@ int filterFleet(double f[][FCOLS], int n, int cat, double maxRate, bool onlyFree
     }
     return count;
 }
+
+void printRows(double f[][FCOLS], int idx[], int n)
+{
+    sortByRate(f, idx, n);
+    cout << "\n" << left << setw(7) << "ID" << setw(22) << "Model" << setw(11) << "Category"
+         << setw(12) << "Rate/day" << setw(12) << "Maint/km" << "Status\n";
+    cout << "-------------------------------------------------------------------------\n";
+    for (int i = 0; i < n; i++)
+    {
+        int k = idx[i];
+        cout << left << setw(7) << (int)f[k][COL_ID] << setw(22) << carModel[k]
+             << setw(11) << typeNames[(int)f[k][COL_CAT]] << setw(12) << (int)f[k][COL_RATE]
+             << setw(12) << f[k][COL_MAINT] << (f[k][COL_STATUS] == 0 ? "Available" : "Rented") << endl;
+    }
+}
