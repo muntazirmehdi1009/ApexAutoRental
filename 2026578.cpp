@@ -79,3 +79,25 @@ void calculateBill(int k, int daysCharged, int km, int lateDays, double disc,
     *tax = (subtotal - *discAmt + *lateFee) * TAX;
     *total = subtotal - *discAmt + *lateFee + *tax;
 }
+void writeInvoice(ostream &out, int b, int k, int lateDays, double disc, double rent, double extras,
+                  double maint, double discAmt, double lateFee, double tax, double total)
+{
+    out << fixed << setprecision(2);
+    out << "\n=========== DRIVEEASE INVOICE ===========\n";
+    out << "Rental no    : " << bookNo[b] << endl;
+    out << "Customer     : " << bookUser[b] << endl;
+    out << "Car          : " << (int)fleet[k][COL_ID] << " " << carModel[k] << " ("
+        << typeNames[(int)fleet[k][COL_CAT]] << ")\n";
+    out << "Days charged : " << bookDays[b] << endl;
+    out << "Km driven    : " << bookKm[b] << endl;
+    out << "-----------------------------------------\n";
+    out << "Rent (" << fleet[k][COL_RATE] << "/day)  : " << rent << endl;
+    out << "Insurance + cleaning : " << extras << endl;
+    out << "Maintenance (" << fleet[k][COL_MAINT] << "/km) : " << maint << endl;
+    out << "Discount " << disc << "%  : -" << discAmt << endl;
+    out << "Late fee (" << lateDays << " days) : " << lateFee << endl;
+    out << "Tax 16%      : " << tax << endl;
+    out << "-----------------------------------------\n";
+    out << "TOTAL        : Rs " << total << endl;
+    out << "=========================================\n";
+}
