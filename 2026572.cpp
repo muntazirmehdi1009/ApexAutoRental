@@ -30,3 +30,39 @@ int findUser(string arr[], int n, string target)
         return n - 1;
     return findUser(arr, n - 1, target);
 }
+
+void swapInts(int *a, int *b)
+{
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+// sorts row numbers so the cheapest car (daily rate) comes first
+void sortByRate(double f[][FCOLS], int idx[], int n)
+{
+    for (int i = 0; i < n - 1; i++)
+        for (int j = 0; j < n - 1 - i; j++)
+            if (f[idx[j]][COL_RATE] > f[idx[j + 1]][COL_RATE])
+                swapInts(&idx[j], &idx[j + 1]);
+}
+
+// goes through the fleet with a pointer to every row and keeps the rows that match.
+// cat = -1 means any category, maxRate = 0 means no budget limit
+int filterFleet(double f[][FCOLS], int n, int cat, double maxRate, bool onlyFree, int result[])
+{
+    int count = 0;
+    for (int i = 0; i < n; i++)
+    {
+        double *row = f[i];
+        if (onlyFree && *(row + COL_STATUS) != 0)
+            continue;
+        if (cat != -1 && (int)*(row + COL_CAT) != cat)
+            continue;
+        if (maxRate > 0 && *(row + COL_RATE) > maxRate)
+            continue;
+        result[count] = i;
+        count++;
+    }
+    return count;
+}
