@@ -141,3 +141,34 @@ void adminAddCar()
     saveFleet();
     cout << "Car added. Its ID is " << (int)fleet[carCount - 1][COL_ID] << endl;
 }
+
+void adminUpdateRate()
+{
+    int id = readInt("Car ID: ", 100, 499);
+    int k = findCarRow(fleet, carCount, id);
+    if (k == -1)
+    {
+        cout << "No car with this ID.\n";
+        return;
+    }
+    cout << carModel[k] << " current rate is Rs " << fleet[k][COL_RATE] << " per day\n";
+    fleet[k][COL_RATE] = readDouble("New daily rate: ", 1);
+    saveFleet();
+    cout << "Rate updated.\n";
+}
+
+void adminUpdateMaintenance()
+{
+    int id = readInt("Car ID: ", 100, 499);
+    int k = findCarRow(fleet, carCount, id);
+    if (k == -1)
+    {
+        cout << "No car with this ID.\n";
+        return;
+    }
+    cout << carModel[k] << " current maintenance cost is Rs " << fleet[k][COL_MAINT] << " per km\n";
+    fleet[k][COL_MAINT] = readDouble("New cost per km: ", 0);
+    saveFleet();
+    cout << "Updated.\n";
+}
+
