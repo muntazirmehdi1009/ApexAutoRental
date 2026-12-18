@@ -46,3 +46,50 @@ int bookKm[MAX_BOOK];
 double bookBill[MAX_BOOK];
 int bookStatus[MAX_BOOK];       // 0 = active, 1 = returned
 int bookCount = 0;
+
+int readInt(string msg, int low, int high)
+{
+    int x;
+    while (true)
+    {
+        cout << msg;
+        cin >> x;
+        if (cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "That is not a number.\n";
+        }
+        else if (x < low || x > high)
+        {
+            cin.ignore(1000, '\n');
+            cout << "Enter between " << low << " and " << high << ".\n";
+        }
+        else
+        {
+            cin.ignore(1000, '\n');
+            return x;
+        }
+    }
+}
+
+double readDouble(string msg, double low)
+{
+    double x;
+    while (true)
+    {
+        cout << msg;
+        cin >> x;
+        if (cin.fail() || x < low)
+        {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Wrong value, try again.\n";
+        }
+        else
+        {
+            cin.ignore(1000, '\n');
+            return x;
+        }
+    }
+}
