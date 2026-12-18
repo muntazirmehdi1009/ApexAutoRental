@@ -81,3 +81,33 @@ void printRows(double f[][FCOLS], int idx[], int n)
              << setw(12) << f[k][COL_MAINT] << (f[k][COL_STATUS] == 0 ? "Available" : "Rented") << endl;
     }
 }
+int chooseType()
+{
+    cout << "\n";
+    for (int t = 0; t < TYPES; t++)
+        cout << t + 1 << ". " << typeNames[t] << endl;
+    return readInt("Choose category: ", 1, TYPES) - 1;
+}
+
+// ids: SUV 101..., Hatchback 201..., Jeep 301..., Sports 401...
+int makeCarId(int type)
+{
+    for (int n = 1; n < 100; n++)
+    {
+        int id = (type + 1) * 100 + n;
+        if (findCarRow(fleet, carCount, id) == -1)
+            return id;
+    }
+    return -1;
+}
+
+void addCar(int type, string model, double rate, double maint)
+{
+    fleet[carCount][COL_ID] = makeCarId(type);
+    fleet[carCount][COL_CAT] = type;
+    fleet[carCount][COL_RATE] = rate;
+    fleet[carCount][COL_STATUS] = 0;
+    fleet[carCount][COL_MAINT] = maint;
+    carModel[carCount] = model;
+    carCount++;
+}
