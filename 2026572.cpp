@@ -172,3 +172,28 @@ void adminUpdateMaintenance()
     cout << "Updated.\n";
 }
 
+void adminRemoveCar()
+{
+    int id = readInt("Car ID to remove: ", 100, 499);
+    int k = findCarRow(fleet, carCount, id);
+    if (k == -1)
+    {
+        cout << "No car with this ID.\n";
+        return;
+    }
+    if (fleet[k][COL_STATUS] == 1)
+    {
+        cout << "This car is rented right now, cannot remove it.\n";
+        return;
+    }
+    // move every row after k one step up
+    for (int i = k; i < carCount - 1; i++)
+    {
+        for (int j = 0; j < FCOLS; j++)
+            fleet[i][j] = fleet[i + 1][j];
+        carModel[i] = carModel[i + 1];
+    }
+    carCount--;
+    saveFleet();
+    cout << "Car " << id << " removed from the fleet.\n";
+}
