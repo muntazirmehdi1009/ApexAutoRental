@@ -101,3 +101,32 @@ void writeInvoice(ostream &out, int b, int k, int lateDays, double disc, double 
     out << "TOTAL        : Rs " << total << endl;
     out << "=========================================\n";
 }
+int findActiveBooking(string user)
+{
+    for (int i = 0; i < bookCount; i++)
+        if (bookUser[i] == user && bookStatus[i] == 0)
+            return i;
+    return -1;
+}
+
+// returns how many cars were shown
+int browseCars()
+{
+    cout << "\n1. Filter by category\n2. Filter by maximum daily budget\n3. Show all available cars\n";
+    int ch = readInt("Choice: ", 1, 3);
+    int cat = -1;
+    double budget = 0;
+    if (ch == 1)
+        cat = chooseType();
+    else if (ch == 2)
+        budget = readDouble("Maximum rate per day (Rs): ", 1);
+
+    int idx[MAX_CARS];
+    int n = filterFleet(fleet, carCount, cat, budget, true, idx);
+    if (n == 0)
+        cout << "No available car matches this.\n";
+    else
+        printRows(fleet, idx, n);
+    return n;
+}
+
