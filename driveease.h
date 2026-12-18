@@ -23,3 +23,15 @@ const int MAX_CARS = 100;
 const int MAX_CUST = 100;
 const int MAX_BOOK = 500;
 const int TYPES = 4;
+// columns of the fleet matrix
+const int FCOLS = 5;
+const int COL_ID = 0;
+const int COL_CAT = 1;
+const int COL_RATE = 2;     // daily rate
+const int COL_STATUS = 3;   // 0 = available, 1 = rented
+const int COL_MAINT = 4;    // maintenance cost per km
+
+const string ADMIN_USER = "admin";
+const string ADMIN_PASS = "admin123";
+const double TAX = 0.16;
+const double LATE_PENALTY = 0.5;   // a late day costs 50% of the daily rate extra
