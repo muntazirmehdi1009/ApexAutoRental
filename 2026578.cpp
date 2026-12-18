@@ -48,3 +48,34 @@ void getDiscount(int rentals, double spent, double &disc, string &tier)
     if (spent >= 200000)
         disc += 5;
 }
+// cost of renting for 'days' days. every day after day 3 gets 10% off
+double rentalCost(double rate, int days)
+{
+    if (days == 0)
+        return 0;
+    double today = rate;
+    if (days > 3)
+        today = rate * 0.90;
+    return today + rentalCost(rate, days - 1);
+}
+
+// value only, just to show the customer how much he saves
+double savedByTier(double rate, int days)
+{
+    return rate * days - rentalCost(rate, days);
+}
+
+void calculateBill(int k, int daysCharged, int km, int lateDays, double disc,
+                   double *rent, double *extras, double *maint, double *discAmt,
+                   double *lateFee, double *tax, double *total)
+{
+    int t = (int)fleet[k][COL_CAT];
+    *rent = rentalCost(fleet[k][COL_RATE], daysCharged);
+    *extras = extraCost[t][0] * daysCharged + extraCost[t][1];
+    *maint = fleet[k][COL_MAINT] * km;
+    double subtotal = *rent + *extras + *maint;
+    *discAmt = subtotal * disc / 100;
+    *lateFee = lateDays * fleet[k][COL_RATE] * LATE_PENALTY;
+    *tax = (subtotal - *discAmt + *lateFee) * TAX;
+    *total = subtotal - *discAmt + *lateFee + *tax;
+}
