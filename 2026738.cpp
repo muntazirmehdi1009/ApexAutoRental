@@ -40,3 +40,50 @@ void adminViewRentals(bool onlyActive)
     if (shown == 0)
         cout << "Nothing to show.\n";
 }
+
+void adminViewCustomers()
+{
+    if (custCount == 0)
+    {
+        cout << "No customers yet.\n";
+        return;
+    }
+    cout << "\n" << left << setw(15) << "Username" << setw(24) << "Name" << setw(14) << "Phone"
+         << setw(9) << "Rentals" << "Spent\n";
+    cout << "-----------------------------------------------------------------\n";
+    for (int i = 0; i < custCount; i++)
+        cout << left << setw(15) << custUser[i] << setw(24) << custName[i] << setw(14) << custPhone[i]
+             << setw(9) << custRentals[i] << (int)custSpent[i] << endl;
+}
+
+void adminRevenue()
+{
+    // row = category, column 0 = rentals, column 1 = money earned
+    double report[TYPES][2] = {0};
+    for (int i = 0; i < bookCount; i++)
+    {
+        if (bookStatus[i] == 1)
+        {
+            int t = bookCar[i] / 100 - 1;
+            report[t][0]++;
+            report[t][1] += bookBill[i];
+        }
+    }
+
+    double grand = 0;
+    int best = 0;
+    cout << "\n" << left << setw(12) << "Category" << setw(10) << "Rentals" << "Revenue (Rs)\n";
+    cout << "-------------------------------------\n";
+    cout << fixed << setprecision(2);
+    for (int t = 0; t < TYPES; t++)
+    {
+        cout << left << setw(12) << typeNames[t] << setw(10) << (int)report[t][0] << report[t][1] << endl;
+        grand += report[t][1];
+        if (report[t][0] > report[best][0])
+            best = t;
+    }
+    cout << "-------------------------------------\n";
+    cout << "Total revenue: Rs " << grand << endl;
+    if (report[best][0] > 0)
+        cout << "Most rented category: " << typeNames[best] << endl;
+}
