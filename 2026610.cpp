@@ -1,0 +1,48 @@
+// DriveEase: Automated Car Rental & Fleet System
+// CS-101 Computing & AI semester project, GIKI
+// File: files_and_input.cpp
+// Member responsible for this file: Muntazir Mehdi (2026610)
+// Part 1: input checking, file saving and loading, and the global arrays
+// Group members:
+//   Muntazir Mehdi (2026610)
+//   Muhammad Shais Abdullah (2026572)
+//   Muhammad Subhan Zafar (2026578)
+//   Syed Muhammad Taha Muneer (2026738)
+
+#include "driveease.h"
+
+// ---------- global data (declared with extern in driveease.h) ----------
+
+string typeNames[TYPES] = {"SUV", "Hatchback", "Jeep", "Sports"};
+
+// other fixed costs of every category: column 0 = insurance per day, column 1 = cleaning fee
+double extraCost[TYPES][2] = {
+    {800, 1000},
+    {400, 600},
+    {900, 1500},
+    {2500, 2500}
+};
+
+// fleet: one row for every car
+double fleet[MAX_CARS][FCOLS];
+string carModel[MAX_CARS];
+int carCount = 0;
+
+// customers
+string custUser[MAX_CUST];
+string custPass[MAX_CUST];
+string custName[MAX_CUST];
+string custPhone[MAX_CUST];
+int custRentals[MAX_CUST];      // how many rentals completed
+double custSpent[MAX_CUST];     // total money spent
+int custCount = 0;
+
+// booking records
+int bookNo[MAX_BOOK];
+string bookUser[MAX_BOOK];
+int bookCar[MAX_BOOK];
+int bookDays[MAX_BOOK];
+int bookKm[MAX_BOOK];
+double bookBill[MAX_BOOK];
+int bookStatus[MAX_BOOK];       // 0 = active, 1 = returned
+int bookCount = 0;
