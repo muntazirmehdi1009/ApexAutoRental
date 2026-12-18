@@ -111,3 +111,33 @@ void addCar(int type, string model, double rate, double maint)
     carModel[carCount] = model;
     carCount++;
 }
+// runs only when fleet.txt is not there yet
+void addStartingCars()
+{
+    addCar(0, "Toyota Fortuner", 8000, 18);
+    addCar(0, "Kia Sportage", 6500, 15);
+    addCar(1, "Suzuki Cultus", 3000, 6);
+    addCar(1, "Toyota Vitz", 3500, 7);
+    addCar(1, "Suzuki Swift", 3200, 6.5);
+    addCar(2, "Suzuki Jimny", 6000, 12);
+    addCar(2, "Jeep Wrangler", 9000, 20);
+    addCar(3, "Honda Civic Type R", 14000, 30);
+    addCar(3, "Ford Mustang GT", 18000, 40);
+    saveFleet();
+}
+
+void adminAddCar()
+{
+    if (carCount >= MAX_CARS)
+    {
+        cout << "Fleet is full.\n";
+        return;
+    }
+    int type = chooseType();
+    string model = readLine("Model name: ");
+    double rate = readDouble("Daily rental rate (Rs): ", 1);
+    double maint = readDouble("Maintenance cost per km (Rs): ", 0);
+    addCar(type, model, rate, maint);
+    saveFleet();
+    cout << "Car added. Its ID is " << (int)fleet[carCount - 1][COL_ID] << endl;
+}
