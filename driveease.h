@@ -66,9 +66,20 @@ void addStartingCars();   // adds the 9 starting cars the first time the program
 void adminAddCar();   // admin menu option: asks the details and adds a car
 void adminUpdateRate();   // admin menu option: changes the daily rate of a car
 
-
-
-
+// ---------- billing.cpp  (Muhammad Subhan Zafar (2026578)) ----------
+void setStatus(double &status, int value);   // changes a car status using pass by reference (0 available, 1 rented)
+void updateTotals(int &rentals, double &spent, double bill);   // adds one rental and the bill to a customer total using pass by reference
+void getDiscount(int rentals, double spent, double &disc, string &tier);   // finds the discount percent and level name from the previous record
+double rentalCost(double rate, int days);   // recursive: rent for a number of days, 10% off every day after day 3
+double savedByTier(double rate, int days);   // pass by value: how much money the multi-day discount saves
+void calculateBill(int k, int daysCharged, int km, int lateDays, double disc, double *rent, double *extras, double *maint, double *discAmt, double *lateFee, double *tax, double *total);   // works out every part of the bill and sends the results back with pointers
+void writeInvoice(ostream &out, int b, int k, int lateDays, double disc, double rent, double extras, double maint, double discAmt, double lateFee, double tax, double total);   // prints the invoice on the screen or into a file (works with any output stream)
+int findActiveBooking(string user);   // finds the car a customer has not returned yet
+int browseCars();   // customer option: filter cars by category, budget or show all
+void bookCarForCustomer(int c);   // customer option: books a car after checking it is free
+void returnCarForCustomer(int c);   // customer option: returns a car, adds late fee, prints and saves the invoice
+void viewMyInvoices(int c);   // customer option: shows only this customer invoices from invoices.txt
+void showMyRecord(int c);   // customer option: shows rentals, total spent, level and discount
 
 
 
