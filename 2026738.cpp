@@ -170,3 +170,62 @@ void customerMenu(int c)
             waitForEnter();
     } while (choice != 0);
 }
+
+void adminMenu()
+{
+    int choice;
+    do
+    {
+        cout << "\n----- Fleet Manager -----\n";
+        cout << "1. View whole fleet\n";
+        cout << "2. Add a new car\n";
+        cout << "3. Update daily rate of a car\n";
+        cout << "4. Update maintenance cost of a car\n";
+        cout << "5. Remove a retired car\n";
+        cout << "6. View active rentals\n";
+        cout << "7. View all rental records\n";
+        cout << "8. View customers\n";
+        cout << "9. Revenue report\n";
+        cout << "0. Logout\n";
+        choice = readInt("Choice: ", 0, 9);
+
+        int idx[MAX_CARS];
+        int n;
+        switch (choice)
+        {
+        case 1:
+            n = filterFleet(fleet, carCount, -1, 0, false, idx);
+            if (n == 0)
+                cout << "Fleet is empty.\n";
+            else
+                printRows(fleet, idx, n);
+            break;
+        case 2:
+            adminAddCar();
+            break;
+        case 3:
+            adminUpdateRate();
+            break;
+        case 4:
+            adminUpdateMaintenance();
+            break;
+        case 5:
+            adminRemoveCar();
+            break;
+        case 6:
+            adminViewRentals(true);
+            break;
+        case 7:
+            adminViewRentals(false);
+            break;
+        case 8:
+            adminViewCustomers();
+            break;
+        case 9:
+            adminRevenue();
+            break;
+        }
+        if (choice != 0)
+            waitForEnter();
+    } while (choice != 0);
+}
