@@ -63,7 +63,8 @@ int chooseType();   // shows the 4 categories and returns the one the user picks
 int makeCarId(int type);   // makes a new unique car ID for a category (101, 102, 201, ...)
 void addCar(int type, string model, double rate, double maint);   // puts a new car at the end of the fleet arrays
 void addStartingCars();   // adds the 9 starting cars the first time the program runs
-
+void adminAddCar();   // admin menu option: asks the details and adds a car
+void adminUpdateRate();   // admin menu option: changes the daily rate of a car
 
 
 
