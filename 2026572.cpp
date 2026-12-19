@@ -81,3 +81,119 @@ void printRows(double f[][FCOLS], int idx[], int n)
              << setw(12) << f[k][COL_MAINT] << (f[k][COL_STATUS] == 0 ? "Available" : "Rented") << endl;
     }
 }
+int chooseType()
+{
+    cout << "\n";
+    for (int t = 0; t < TYPES; t++)
+        cout << t + 1 << ". " << typeNames[t] << endl;
+    return readInt("Choose category: ", 1, TYPES) - 1;
+}
+
+// ids: SUV 101..., Hatchback 201..., Jeep 301..., Sports 401...
+int makeCarId(int type)
+{
+    for (int n = 1; n < 100; n++)
+    {
+        int id = (type + 1) * 100 + n;
+        if (findCarRow(fleet, carCount, id) == -1)
+            return id;
+    }
+    return -1;
+}
+
+void addCar(int type, string model, double rate, double maint)
+{
+    fleet[carCount][COL_ID] = makeCarId(type);
+    fleet[carCount][COL_CAT] = type;
+    fleet[carCount][COL_RATE] = rate;
+    fleet[carCount][COL_STATUS] = 0;
+    fleet[carCount][COL_MAINT] = maint;
+    carModel[carCount] = model;
+    carCount++;
+}
+// runs only when fleet.txt is not there yet
+void addStartingCars()
+{
+    addCar(0, "Toyota Fortuner", 8000, 18);
+    addCar(0, "Kia Sportage", 6500, 15);
+    addCar(1, "Suzuki Cultus", 3000, 6);
+    addCar(1, "Toyota Vitz", 3500, 7);
+    addCar(1, "Suzuki Swift", 3200, 6.5);
+    addCar(2, "Suzuki Jimny", 6000, 12);
+    addCar(2, "Jeep Wrangler", 9000, 20);
+    addCar(3, "Honda Civic Type R", 14000, 30);
+    addCar(3, "Ford Mustang GT", 18000, 40);
+    saveFleet();
+}
+
+void adminAddCar()
+{
+    if (carCount >= MAX_CARS)
+    {
+        cout << "Fleet is full.\n";
+        return;
+    }
+    int type = chooseType();
+    string model = readLine("Model name: ");
+    double rate = readDouble("Daily rental rate (Rs): ", 1);
+    double maint = readDouble("Maintenance cost per km (Rs): ", 0);
+    addCar(type, model, rate, maint);
+    saveFleet();
+    cout << "Car added. Its ID is " << (int)fleet[carCount - 1][COL_ID] << endl;
+}
+
+void adminUpdateRate()
+{
+    int id = readInt("Car ID: ", 100, 499);
+    int k = findCarRow(fleet, carCount, id);
+    if (k == -1)
+    {
+        cout << "No car with this ID.\n";
+        return;
+    }
+    cout << carModel[k] << " current rate is Rs " << fleet[k][COL_RATE] << " per day\n";
+    fleet[k][COL_RATE] = readDouble("New daily rate: ", 1);
+    saveFleet();
+    cout << "Rate updated.\n";
+}
+
+void adminUpdateMaintenance()
+{
+    int id = readInt("Car ID: ", 100, 499);
+    int k = findCarRow(fleet, carCount, id);
+    if (k == -1)
+    {
+        cout << "No car with this ID.\n";
+        return;
+    }
+    cout << carModel[k] << " current maintenance cost is Rs " << fleet[k][COL_MAINT] << " per km\n";
+    fleet[k][COL_MAINT] = readDouble("New cost per km: ", 0);
+    saveFleet();
+    cout << "Updated.\n";
+}
+
+void adminRemoveCar()
+{
+    int id = readInt("Car ID to remove: ", 100, 499);
+    int k = findCarRow(fleet, carCount, id);
+    if (k == -1)
+    {
+        cout << "No car with this ID.\n";
+        return;
+    }
+    if (fleet[k][COL_STATUS] == 1)
+    {
+        cout << "This car is rented right now, cannot remove it.\n";
+        return;
+    }
+    // move every row after k one step up
+    for (int i = k; i < carCount - 1; i++)
+    {
+        for (int j = 0; j < FCOLS; j++)
+            fleet[i][j] = fleet[i + 1][j];
+        carModel[i] = carModel[i + 1];
+    }
+    carCount--;
+    saveFleet();
+    cout << "Car " << id << " removed from the fleet.\n";
+}
