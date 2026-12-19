@@ -119,3 +119,48 @@ extern int bookKm[MAX_BOOK];
 extern double bookBill[MAX_BOOK];
 extern int bookStatus[MAX_BOOK];
 extern int bookCount;
+
+
+string readWord(string msg)
+{
+    string s;
+    cout << msg;
+    cin >> s;
+    cin.ignore(1000, '\n');
+    return s;
+}
+
+string readLine(string msg)
+{
+    string s;
+    do
+    {
+        cout << msg;
+        getline(cin, s);
+    } while (s == "");
+    return s;
+}
+
+// spaces become _ before saving in a file and back again after loading
+string addUnderscore(string s)
+{
+    for (int i = 0; i < (int)s.length(); i++)
+        if (s[i] == ' ')
+            s[i] = '_';
+    return s;
+}
+
+string removeUnderscore(string s)
+{
+    for (int i = 0; i < (int)s.length(); i++)
+        if (s[i] == '_')
+            s[i] = ' ';
+    return s;
+}
+
+void waitForEnter()
+{
+    string temp;
+    cout << "\nPress Enter to continue...";
+    getline(cin, temp);
+}
