@@ -213,6 +213,37 @@ void returnCarForCustomer(int c)
         cout << "You have not rented this car.\n";
         return;
     }
+    int k = findCarRow(fleet, carCount, id);
+
+    int actualDays = readInt("For how many days did you keep it: ", 1, 90);
+    int km = readInt("Total km driven: ", 0, 100000);
+
+    int lateDays;
+    int daysCharged;
+    if (actualDays > bookDays[b])
+    {
+        lateDays = actualDays - bookDays[b];
+        daysCharged = actualDays;
+    }
+    else
+    {
+        lateDays = 0;
+        daysCharged = bookDays[b];
+    }
+
+    double disc;
+    string tier;
+    getDiscount(custRentals[c], custSpent[c], disc, tier);
+
+    double rent, extras, maint, discAmt, lateFee, tax, total;
+    calculateBill(k, daysCharged, km, lateDays, disc, &rent, &extras, &maint, &discAmt, &lateFee, &tax, &total);
+
+    bookDays[b] = daysCharged;
+    bookKm[b] = km;
+    bookBill[b] = total;
+    bookStatus[b] = 1;
+    setStatus(fleet[k][COL_STATUS], 0);
+    updateTotals(custRentals[c], custSpent[c], total);
 
 
 
