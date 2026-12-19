@@ -103,3 +103,6 @@ void printBookingHeader();   // prints the heading of the rentals table
 void printBooking(int i);   // prints one row of the rentals table
 void adminViewRentals(bool onlyActive);   // admin option: shows active rentals or all rentals
 void adminViewCustomers();   // admin option: shows all customers with their totals
+void adminRevenue();   // admin option: revenue report for each category
+void registerCustomer();   // creates a new customer account
+int loginCustomer();   // checks username and password (3 tries), returns the customer number
