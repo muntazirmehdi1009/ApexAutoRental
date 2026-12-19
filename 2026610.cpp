@@ -226,3 +226,26 @@ void loadUsers()
     }
     fin.close();
 }
+void saveBookings()
+{
+    ofstream fout("rentals.txt");
+    for (int i = 0; i < bookCount; i++)
+    {
+        fout << bookNo[i] << " " << bookUser[i] << " " << bookCar[i] << " " << bookDays[i] << " "
+             << bookKm[i] << " " << bookBill[i] << " " << bookStatus[i] << endl;
+    }
+    fout.close();
+}
+
+void loadBookings()
+{
+    ifstream fin("rentals.txt");
+    if (!fin)
+        return;
+    while (bookCount < MAX_BOOK && fin >> bookNo[bookCount] >> bookUser[bookCount] >> bookCar[bookCount]
+           >> bookDays[bookCount] >> bookKm[bookCount] >> bookBill[bookCount] >> bookStatus[bookCount])
+    {
+        bookCount++;
+    }
+    fin.close();
+}
