@@ -52,3 +52,4 @@ void saveUsers();   // writes all customers into users.txt
 void loadUsers();   // reads all customers from users.txt
 void saveBookings();   // writes all booking records into rentals.txt
 void loadBookings();   // reads all booking records from rentals.txt
+

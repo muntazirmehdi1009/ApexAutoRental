@@ -164,3 +164,36 @@ void waitForEnter()
     cout << "\nPress Enter to continue...";
     getline(cin, temp);
 }
+
+void saveFleet()
+{
+    ofstream fout("fleet.txt");
+    for (int i = 0; i < carCount; i++)
+    {
+        fout << (int)fleet[i][COL_ID] << " " << (int)fleet[i][COL_CAT] << " " << fleet[i][COL_RATE] << " "
+             << (int)fleet[i][COL_STATUS] << " " << fleet[i][COL_MAINT] << " "
+             << addUnderscore(carModel[i]) << endl;
+    }
+    fout.close();
+}
+
+void loadFleet()
+{
+    ifstream fin("fleet.txt");
+    if (!fin)
+        return;
+    int id, cat, status;
+    double rate, maint;
+    string model;
+    while (carCount < MAX_CARS && fin >> id >> cat >> rate >> status >> maint >> model)
+    {
+        fleet[carCount][COL_ID] = id;
+        fleet[carCount][COL_CAT] = cat;
+        fleet[carCount][COL_RATE] = rate;
+        fleet[carCount][COL_STATUS] = status;
+        fleet[carCount][COL_MAINT] = maint;
+        carModel[carCount] = removeUnderscore(model);
+        carCount++;
+    }
+    fin.close();
+}
