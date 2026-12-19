@@ -126,3 +126,47 @@ int loginCustomer()
     }
     return -1;
 }
+
+bool loginAdmin()
+{
+    string user = readWord("Admin username: ");
+    string pass = readWord("Admin password: ");
+    return (user == ADMIN_USER && pass == ADMIN_PASS);
+}
+
+void customerMenu(int c)
+{
+    int choice;
+    do
+    {
+        cout << "\n----- Welcome " << custName[c] << " -----\n";
+        cout << "1. Browse available cars\n";
+        cout << "2. Book a car\n";
+        cout << "3. Return a car\n";
+        cout << "4. My invoices\n";
+        cout << "5. My rental record and discount\n";
+        cout << "0. Logout\n";
+        choice = readInt("Choice: ", 0, 5);
+
+        switch (choice)
+        {
+        case 1:
+            browseCars();
+            break;
+        case 2:
+            bookCarForCustomer(c);
+            break;
+        case 3:
+            returnCarForCustomer(c);
+            break;
+        case 4:
+            viewMyInvoices(c);
+            break;
+        case 5:
+            showMyRecord(c);
+            break;
+        }
+        if (choice != 0)
+            waitForEnter();
+    } while (choice != 0);
+}
