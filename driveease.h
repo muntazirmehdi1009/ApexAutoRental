@@ -54,5 +54,3 @@ void saveBookings();   // writes all booking records into rentals.txt
 void loadBookings();   // reads all booking records from rentals.txt
 // ---------- fleet.cpp  (Muhammad Shais Abdullah (2026572)) ----------
 int findCarRow(double f[][FCOLS], int n, int id);   // finds the row of a car ID in the fleet array (recursive), -1 if not found
-int findUser(string arr[], int n, string target);   // finds the position of a username in the users array (recursive), -1 if not found
-void swapInts(int *a, int *b);   // swaps two integers using pointers

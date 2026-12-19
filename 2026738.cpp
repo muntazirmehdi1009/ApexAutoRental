@@ -229,3 +229,53 @@ void adminMenu()
             waitForEnter();
     } while (choice != 0);
 }
+
+int main()
+{
+    cout << fixed << setprecision(2);
+    loadFleet();
+    loadUsers();
+    loadBookings();
+    if (carCount == 0)
+        addStartingCars();
+
+    int choice;
+    do
+    {
+        cout << "\n=========================================\n";
+        cout << "   DriveEase: Car Rental & Fleet System\n";
+        cout << "=========================================\n";
+        cout << "1. Customer login\n";
+        cout << "2. Register as new customer\n";
+        cout << "3. Admin login\n";
+        cout << "0. Exit\n";
+        choice = readInt("Choice: ", 0, 3);
+
+        switch (choice)
+        {
+        case 1:
+        {
+            int c = loginCustomer();
+            if (c != -1)
+                customerMenu(c);
+            else
+                cout << "Login failed.\n";
+            break;
+        }
+        case 2:
+            registerCustomer();
+            break;
+        case 3:
+            if (loginAdmin())
+                adminMenu();
+            else
+                cout << "Wrong admin details.\n";
+            break;
+        case 0:
+            cout << "Goodbye.\n";
+            break;
+        }
+    } while (choice != 0);
+
+    return 0;
+}
