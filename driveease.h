@@ -54,3 +54,7 @@ void saveBookings();   // writes all booking records into rentals.txt
 void loadBookings();   // reads all booking records from rentals.txt
 // ---------- fleet.cpp  (Muhammad Shais Abdullah (2026572)) ----------
 int findCarRow(double f[][FCOLS], int n, int id);   // finds the row of a car ID in the fleet array (recursive), -1 if not found
+int findUser(string arr[], int n, string target);   // finds the position of a username in the users array (recursive), -1 if not found
+void swapInts(int *a, int *b);   // swaps two integers using pointers
+void sortByRate(double f[][FCOLS], int idx[], int n);   // bubble sort: puts the cheapest car (daily rate) first
+int filterFleet(double f[][FCOLS], int n, int cat, double maxRate, bool onlyFree, int result[]);   // uses a pointer to go through the fleet and collect cars matching category, budget and availability
