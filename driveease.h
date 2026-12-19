@@ -106,3 +106,9 @@ void adminViewCustomers();   // admin option: shows all customers with their tot
 void adminRevenue();   // admin option: revenue report for each category
 void registerCustomer();   // creates a new customer account
 int loginCustomer();   // checks username and password (3 tries), returns the customer number
+bool loginAdmin();   // checks the admin username and password
+void customerMenu(int c);   // the menu a logged in customer sees (switch)
+void adminMenu();   // the menu the admin sees (switch)
+int main();   // loads the files and shows the main menu until the user exits
+
+#endif
