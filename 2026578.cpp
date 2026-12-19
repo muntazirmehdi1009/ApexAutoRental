@@ -285,7 +285,23 @@ void viewMyInvoices(int c)
     if (!any)
         cout << "You have no invoices yet.\n";
 }
+void showMyRecord(int c)
+{
+    double disc;
+    string tier;
+    getDiscount(custRentals[c], custSpent[c], disc, tier);
 
+    cout << "\nName: " << custName[c] << "\nCompleted rentals: " << custRentals[c]
+         << "\nTotal spent: Rs " << fixed << setprecision(2) << custSpent[c] << "\nLevel: " << tier
+         << "\nDiscount on next rental: " << disc << "%\n";
+
+    if (custRentals[c] < 2)
+        cout << "Complete " << 2 - custRentals[c] << " more rental(s) for 5% off.\n";
+    else if (custRentals[c] < 5)
+        cout << "Complete " << 5 - custRentals[c] << " more rental(s) for 10% off.\n";
+    else if (custRentals[c] < 10)
+        cout << "Complete " << 10 - custRentals[c] << " more rental(s) for 15% off.\n";
+        
 
 
 
