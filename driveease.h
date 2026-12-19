@@ -52,3 +52,5 @@ void saveUsers();   // writes all customers into users.txt
 void loadUsers();   // reads all customers from users.txt
 void saveBookings();   // writes all booking records into rentals.txt
 void loadBookings();   // reads all booking records from rentals.txt
+// ---------- fleet.cpp  (Muhammad Shais Abdullah (2026572)) ----------
+int findCarRow(double f[][FCOLS], int n, int id);   // finds the row of a car ID in the fleet array (recursive), -1 if not found
