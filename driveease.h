@@ -58,3 +58,8 @@ int findUser(string arr[], int n, string target);   // finds the position of a u
 void swapInts(int *a, int *b);   // swaps two integers using pointers
 void sortByRate(double f[][FCOLS], int idx[], int n);   // bubble sort: puts the cheapest car (daily rate) first
 int filterFleet(double f[][FCOLS], int n, int cat, double maxRate, bool onlyFree, int result[]);   // uses a pointer to go through the fleet and collect cars matching category, budget and availability
+void printRows(double f[][FCOLS], int idx[], int n);   // prints the chosen cars in a table, cheapest first
+int chooseType();   // shows the 4 categories and returns the one the user picks
+int makeCarId(int type);   // makes a new unique car ID for a category (101, 102, 201, ...)
+void addCar(int type, string model, double rate, double maint);   // puts a new car at the end of the fleet arrays
+void addStartingCars();   // adds the 9 starting cars the first time the program runs
