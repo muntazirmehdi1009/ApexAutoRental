@@ -87,3 +87,42 @@ void adminRevenue()
     if (report[best][0] > 0)
         cout << "Most rented category: " << typeNames[best] << endl;
 }
+
+void registerCustomer()
+{
+    if (custCount >= MAX_CUST)
+    {
+        cout << "No more customers can be registered.\n";
+        return;
+    }
+    string user = readWord("Choose a username (no spaces): ");
+    if (user == ADMIN_USER || findUser(custUser, custCount, user) != -1)
+    {
+        cout << "Username already taken.\n";
+        return;
+    }
+    custUser[custCount] = user;
+    custPass[custCount] = readWord("Choose a password (no spaces): ");
+    custName[custCount] = readLine("Full name: ");
+    custPhone[custCount] = readWord("Phone number: ");
+    custRentals[custCount] = 0;
+    custSpent[custCount] = 0;
+    custCount++;
+    saveUsers();
+    cout << "Account created. You can login now.\n";
+}
+
+// gives back the customer number or -1
+int loginCustomer()
+{
+    for (int attempt = 1; attempt <= 3; attempt++)
+    {
+        string user = readWord("Username: ");
+        string pass = readWord("Password: ");
+        int c = findUser(custUser, custCount, user);
+        if (c != -1 && custPass[c] == pass)
+            return c;
+        cout << "Wrong username or password. " << 3 - attempt << " tries left.\n";
+    }
+    return -1;
+}
