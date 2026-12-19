@@ -180,6 +180,39 @@ void bookCarForCustomer(int c)
         cout << "Booking cancelled.\n";
         return;
     }
+       if (bookCount == 0){
+        bookNo[bookCount] = 1001;
+    }
+
+    else{
+        bookNo[bookCount] = bookNo[bookCount - 1] + 1;
+    bookUser[bookCount] = user;
+    bookCar[bookCount] = id;
+    bookDays[bookCount] = days;
+    bookKm[bookCount] = 0;
+    bookBill[bookCount] = 0;
+    bookStatus[bookCount] = 0;
+    bookCount++;
+
+    setStatus(fleet[k][COL_STATUS], 1);
+    saveBookings();
+    saveFleet();
+    cout << "Booked! Rental number " << bookNo[bookCount - 1] << ".\n";
+}
+void returnCarForCustomer(int c)
+{
+    string user = custUser[c];
+    int id = readInt("Enter the ID of the car you are returning: ", 100, 499);
+
+    int b = -1;
+    for (int i = 0; i < bookCount; i++)
+        if (bookUser[i] == user && bookCar[i] == id && bookStatus[i] == 0)
+            b = i;
+    if (b == -1)
+    {
+        cout << "You have not rented this car.\n";
+        return;
+    }
 
 
 
