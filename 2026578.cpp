@@ -301,7 +301,22 @@ void showMyRecord(int c)
         cout << "Complete " << 5 - custRentals[c] << " more rental(s) for 10% off.\n";
     else if (custRentals[c] < 10)
         cout << "Complete " << 10 - custRentals[c] << " more rental(s) for 15% off.\n";
-        
+
+         cout << "\nYour rentals:\n";
+    bool any = false;
+    for (int i = 0; i < bookCount; i++)
+    {
+        if (bookUser[i] == custUser[c])
+        {
+            cout << "  #" << bookNo[i] << "  car " << bookCar[i] << "  " << bookDays[i] << " days  "
+                 << bookKm[i] << " km  Rs " << bookBill[i] << (bookStatus[i] == 0 ? "  (still out)" : "") << endl;
+            any = true;
+        }
+    }
+    if (!any)
+        cout << "  none yet\n";
+}
+
 
 
 
