@@ -197,3 +197,32 @@ void loadFleet()
     }
     fin.close();
 }
+
+
+
+
+void saveUsers()
+{
+    ofstream fout("users.txt");
+    for (int i = 0; i < custCount; i++)
+    {
+        fout << custUser[i] << " " << custPass[i] << " " << addUnderscore(custName[i]) << " "
+             << custPhone[i] << " " << custRentals[i] << " " << custSpent[i] << endl;
+    }
+    fout.close();
+}
+
+void loadUsers()
+{
+    ifstream fin("users.txt");
+    if (!fin)
+        return;
+    string name;
+    while (custCount < MAX_CUST && fin >> custUser[custCount] >> custPass[custCount] >> name
+           >> custPhone[custCount] >> custRentals[custCount] >> custSpent[custCount])
+    {
+        custName[custCount] = removeUnderscore(name);
+        custCount++;
+    }
+    fin.close();
+}
