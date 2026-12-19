@@ -129,6 +129,57 @@ int browseCars()
         printRows(fleet, idx, n);
     return n;
 }
+void bookCarForCustomer(int c)
+{
+    string user = custUser[c];
+    if (findActiveBooking(user) != -1)
+    {
+        cout << "You already have a car. Return it first.\n";
+        return;
+    }
+    if (bookCount >= MAX_BOOK)
+    {
+        cout << "Booking records are full.\n";
+        return;
+    }
+    if (browseCars() == 0)
+        return;
+    }
+       int id = readInt("\nEnter the ID of the car you want: ", 100, 499);
+    int k = findCarRow(fleet, carCount, id);
+    if (k == -1)
+    {
+        cout << "There is no car with this ID.\n";
+        return;
+    }
+    if (fleet[k][COL_STATUS] != 0)
+    {
+        cout << " Sorry, thiss car is already rented.\n";
+        return;
+    }
+        int days = readInt("Number of days (1-30): ", 1, 30);
+    int expectedKm = readInt("Approximate km you will drive: ", 0, 20000);
+
+    double disc;
+    string tier;
+    getDiscount(custRentals[c], custSpent[c], disc, tier);
+
+    double rent, extras, maint, discAmt, lateFee, tax, total;
+    calculateBill(k, days, expectedKm, 0, disc, &rent, &extras, &maint, &discAmt, &lateFee, &tax, &total);
+
+    cout << fixed << setprecision(2);
+    cout << "\nRent for " << days << " days: Rs " << rent << endl;
+    if (days > 3)
+        cout << "(multi-day discount saves you Rs " << savedByTier(fleet[k][COL_RATE], days) << ")\n";
+    cout << "Your level is " << tier << ", discount " << disc << "%\n";
+    cout << "Estimated total: Rs " << total << " (final bill uses real km)\n";
+
+       string ans = readWord("Confirm booking? (y/n): ");
+    if (ans != "y" && ans != "Y")
+    {
+        cout << "Booking cancelled.\n";
+        return;
+    }
 
 
 
