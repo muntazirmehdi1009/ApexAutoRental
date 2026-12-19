@@ -35,3 +35,20 @@ const string ADMIN_USER = "admin";
 const string ADMIN_PASS = "admin123";
 const double TAX = 0.16;
 const double LATE_PENALTY = 0.5;   // a late day costs 50% of the daily rate extra
+
+
+
+// ---------- files_and_input.cpp  (Muntazir Mehdi (2026610)) ----------
+int readInt(string msg, int low, int high);   // reads a whole number from the user and keeps asking until it is between low and high
+double readDouble(string msg, double low);   // reads a decimal number (like a price) and keeps asking until it is valid
+string readWord(string msg);   // reads one word (no spaces), used for usernames, passwords and answers like y/n
+string readLine(string msg);   // reads a full line with spaces, used for names and car models
+string addUnderscore(string s);   // changes spaces to _ so a name can be saved in a file
+string removeUnderscore(string s);   // changes _ back to spaces after loading from a file
+void waitForEnter();   // waits for the user to press Enter so the screen does not move away
+void saveFleet();   // writes all cars into fleet.txt
+void loadFleet();   // reads all cars from fleet.txt when the program starts
+void saveUsers();   // writes all customers into users.txt
+void loadUsers();   // reads all customers from users.txt
+void saveBookings();   // writes all booking records into rentals.txt
+void loadBookings();   // reads all booking records from rentals.txt

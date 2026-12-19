@@ -110,3 +110,12 @@ extern string custPhone[MAX_CUST];
 extern int custRentals[MAX_CUST];
 extern double custSpent[MAX_CUST];
 extern int custCount;
+
+extern int bookNo[MAX_BOOK];
+extern string bookUser[MAX_BOOK];
+extern int bookCar[MAX_BOOK];
+extern int bookDays[MAX_BOOK];
+extern int bookKm[MAX_BOOK];
+extern double bookBill[MAX_BOOK];
+extern int bookStatus[MAX_BOOK];
+extern int bookCount;
