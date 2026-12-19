@@ -63,3 +63,42 @@ int chooseType();   // shows the 4 categories and returns the one the user picks
 int makeCarId(int type);   // makes a new unique car ID for a category (101, 102, 201, ...)
 void addCar(int type, string model, double rate, double maint);   // puts a new car at the end of the fleet arrays
 void addStartingCars();   // adds the 9 starting cars the first time the program runs
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ---------- users_and_menus.cpp  (Syed Muhammad Taha Muneer (2026738)) ----------
+void printBookingHeader();   // prints the heading of the rentals table
+void printBooking(int i);   // prints one row of the rentals table
+void adminViewRentals(bool onlyActive);   // admin option: shows active rentals or all rentals
+void adminViewCustomers();   // admin option: shows all customers with their totals
