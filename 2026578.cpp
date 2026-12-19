@@ -244,6 +244,19 @@ void returnCarForCustomer(int c)
     bookStatus[b] = 1;
     setStatus(fleet[k][COL_STATUS], 0);
     updateTotals(custRentals[c], custSpent[c], total);
+        writeInvoice(cout, b, k, lateDays, disc, rent, extras, maint, discAmt, lateFee, tax, total);
+
+    ofstream inv("invoices.txt", ios::app);
+    inv << "INVOICE|" << bookNo[b] << "|" << user << endl;
+    writeInvoice(inv, b, k, lateDays, disc, rent, extras, maint, discAmt, lateFee, tax, total);
+    inv.close();
+
+    saveBookings();
+    saveFleet();
+    saveUsers();
+    cout << "Car returned. Invoice saved.\n";
+}
+
 
 
 
