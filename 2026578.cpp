@@ -256,6 +256,36 @@ void returnCarForCustomer(int c)
     saveUsers();
     cout << "Car returned. Invoice saved.\n";
 }
+void viewMyInvoices(int c)
+{
+    ifstream fin("invoices.txt");
+    if (!fin)
+    {
+        cout << "No invoices yet.\n";
+        return;
+    }
+    string line;
+    bool show = false;
+    bool any = false;
+    while (getline(fin, line))
+    {
+        if (line.substr(0, 8) == "INVOICE|")
+        {
+            int p = line.rfind('|');
+            show = (line.substr(p + 1) == custUser[c]);
+            if (show)
+                any = true;
+        }
+        else if (show)
+        {
+            cout << line << endl;
+        }
+    }
+    fin.close();
+    if (!any)
+        cout << "You have no invoices yet.\n";
+}
+
 
 
 
