@@ -36,6 +36,32 @@ const string ADMIN_PASS = "admin123";
 const double TAX = 0.16;
 const double LATE_PENALTY = 0.5;   // a late day costs 50% of the daily rate extra
 
+// ---------- global data (defined in files_and_input.cpp) ----------
+extern string typeNames[TYPES];
+extern double extraCost[TYPES][2];
+
+extern double fleet[MAX_CARS][FCOLS];
+extern string carModel[MAX_CARS];
+extern int carCount;
+
+extern string custUser[MAX_CUST];
+extern string custPass[MAX_CUST];
+extern string custName[MAX_CUST];
+extern string custPhone[MAX_CUST];
+extern int custRentals[MAX_CUST];
+extern double custSpent[MAX_CUST];
+extern int custCount;
+
+extern int bookNo[MAX_BOOK];
+extern string bookUser[MAX_BOOK];
+extern int bookCar[MAX_BOOK];
+extern int bookDays[MAX_BOOK];
+extern int bookKm[MAX_BOOK];
+extern double bookBill[MAX_BOOK];
+extern int bookStatus[MAX_BOOK];
+extern int bookCount;
+
+
 // ---------- files_and_input.cpp  (Muntazir Mehdi (2026610)) ----------
 int readInt(string msg, int low, int high);   // reads a whole number from the user and keeps asking until it is between low and high
 double readDouble(string msg, double low);   // reads a decimal number (like a price) and keeps asking until it is valid
