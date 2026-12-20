@@ -216,6 +216,11 @@ void returnCarForCustomer(int c)
         return;
     }
     int k = findCarRow(fleet, carCount, id);
+    if (k == -1)
+{
+    cout << "Car not found in fleet.\n";
+    return;
+}
 
     int actualDays = readInt("For how many days did you keep it: ", 1, 90);
     int km = readInt("Total km driven: ", 0, 100000);
