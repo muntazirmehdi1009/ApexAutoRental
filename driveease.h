@@ -90,6 +90,9 @@ void addCar(int type, string model, double rate, double maint);   // puts a new 
 void addStartingCars();   // adds the 9 starting cars the first time the program runs
 void adminAddCar();   // admin menu option: asks the details and adds a car
 void adminUpdateRate();   // admin menu option: changes the daily rate of a car
+void adminUpdateMaintenance();
+void adminRemoveCar();
+
 
 // ---------- billing.cpp  (Muhammad Subhan Zafar (2026578)) ----------
 void setStatus(double &status, int value);   // changes a car status using pass by reference (0 available, 1 rented)
