@@ -36,8 +36,6 @@ const string ADMIN_PASS = "admin123";
 const double TAX = 0.16;
 const double LATE_PENALTY = 0.5;   // a late day costs 50% of the daily rate extra
 
-
-
 // ---------- files_and_input.cpp  (Muntazir Mehdi (2026610)) ----------
 int readInt(string msg, int low, int high);   // reads a whole number from the user and keeps asking until it is between low and high
 double readDouble(string msg, double low);   // reads a decimal number (like a price) and keeps asking until it is valid
@@ -52,6 +50,7 @@ void saveUsers();   // writes all customers into users.txt
 void loadUsers();   // reads all customers from users.txt
 void saveBookings();   // writes all booking records into rentals.txt
 void loadBookings();   // reads all booking records from rentals.txt
+
 // ---------- fleet.cpp  (Muhammad Shais Abdullah (2026572)) ----------
 int findCarRow(double f[][FCOLS], int n, int id);   // finds the row of a car ID in the fleet array (recursive), -1 if not found
 int findUser(string arr[], int n, string target);   // finds the position of a username in the users array (recursive), -1 if not found
@@ -80,34 +79,6 @@ void bookCarForCustomer(int c);   // customer option: books a car after checking
 void returnCarForCustomer(int c);   // customer option: returns a car, adds late fee, prints and saves the invoice
 void viewMyInvoices(int c);   // customer option: shows only this customer invoices from invoices.txt
 void showMyRecord(int c);   // customer option: shows rentals, total spent, level and discount
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // ---------- users_and_menus.cpp  (Syed Muhammad Taha Muneer (2026738)) ----------
 void printBookingHeader();   // prints the heading of the rentals table
