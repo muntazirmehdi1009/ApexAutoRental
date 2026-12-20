@@ -144,7 +144,7 @@ void bookCarForCustomer(int c)
     }
     if (browseCars() == 0)
         return;
-    }
+    
        int id = readInt("\nEnter the ID of the car you want: ", 100, 499);
     int k = findCarRow(fleet, carCount, id);
     if (k == -1)
@@ -181,23 +181,25 @@ void bookCarForCustomer(int c)
         return;
     }
        if (bookCount == 0){
-        bookNo[bookCount] = 1001;
-    }
+    bookNo[bookCount] = 1001;}
+else
+    bookNo[bookCount] = bookNo[bookCount - 1] + 1;
 
-    else{
-        bookNo[bookCount] = bookNo[bookCount - 1] + 1;
-    bookUser[bookCount] = user;
-    bookCar[bookCount] = id;
-    bookDays[bookCount] = days;
-    bookKm[bookCount] = 0;
-    bookBill[bookCount] = 0;
-    bookStatus[bookCount] = 0;
-    bookCount++;
+bookUser[bookCount] = user;
+bookCar[bookCount] = id;
+bookDays[bookCount] = days;
+bookKm[bookCount] = 0;
+bookBill[bookCount] = 0;
+bookStatus[bookCount] = 0;
 
-    setStatus(fleet[k][COL_STATUS], 1);
-    saveBookings();
-    saveFleet();
-    cout << "Booked! Rental number " << bookNo[bookCount - 1] << ".\n";
+bookCount++;
+
+setStatus(fleet[k][COL_STATUS], 1);
+
+saveBookings();
+saveFleet();
+
+cout << "Booked! Rental number " << bookNo[bookCount - 1] << ".\n";
 }
 void returnCarForCustomer(int c)
 {
