@@ -36,6 +36,30 @@ const string ADMIN_PASS = "admin123";
 const double TAX = 0.16;
 const double LATE_PENALTY = 0.5;   // a late day costs 50% of the daily rate extra
 
+// ---------- global data (defined in files_and_input.cpp) ----------
+extern string typeNames[TYPES];
+extern double extraCost[TYPES][2];
+
+extern double fleet[MAX_CARS][FCOLS];
+extern string carModel[MAX_CARS];
+extern int carCount;
+
+extern string custUser[MAX_CUST];
+extern string custPass[MAX_CUST];
+extern string custName[MAX_CUST];
+extern string custPhone[MAX_CUST];
+extern int custRentals[MAX_CUST];
+extern double custSpent[MAX_CUST];
+extern int custCount;
+
+extern int bookNo[MAX_BOOK];
+extern string bookUser[MAX_BOOK];
+extern int bookCar[MAX_BOOK];
+extern int bookDays[MAX_BOOK];
+extern int bookKm[MAX_BOOK];
+extern double bookBill[MAX_BOOK];
+extern int bookStatus[MAX_BOOK];
+extern int bookCount;
 
 
 // ---------- files_and_input.cpp  (Muntazir Mehdi (2026610)) ----------
@@ -52,6 +76,7 @@ void saveUsers();   // writes all customers into users.txt
 void loadUsers();   // reads all customers from users.txt
 void saveBookings();   // writes all booking records into rentals.txt
 void loadBookings();   // reads all booking records from rentals.txt
+
 // ---------- fleet.cpp  (Muhammad Shais Abdullah (2026572)) ----------
 int findCarRow(double f[][FCOLS], int n, int id);   // finds the row of a car ID in the fleet array (recursive), -1 if not found
 int findUser(string arr[], int n, string target);   // finds the position of a username in the users array (recursive), -1 if not found
